@@ -1,0 +1,316 @@
+### Criar projeto válido
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "API Automation Lab",
+  "description": "Projeto de automação de testes de API",
+  "status": "IN_PROGRESS"
+}
+
+### Listar projetos
+GET http://localhost:8080/api/projects
+
+
+### Criar projeto sem nome
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "description": "Projeto sem nome",
+  "status": "IN_PROGRESS"
+}
+
+### Criar projeto com nome vazio
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "",
+  "description": "Projeto com nome vazio",
+  "status": "IN_PROGRESS"
+}
+
+### Criar projeto com nome contendo apenas espaços
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "   ",
+  "description": "Projeto com nome inválido",
+  "status": "IN_PROGRESS"
+}
+
+### Criar projeto sem descrição
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Projeto sem descrição",
+  "status": "IN_PROGRESS"
+}
+
+### Criar projeto sem status
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Projeto sem status",
+  "description": "Teste de campo obrigatório"
+}
+
+### Criar projeto com todos os campos vazios
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "",
+  "description": "",
+  "status": ""
+}
+
+### Criar projeto com caracteres especiais no nome
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Projeto QA @ API #2026!",
+  "description": "Validação de caracteres especiais no nome",
+  "status": "IN_PROGRESS"
+}
+
+### Criar projeto com nome maior que 100 caracteres
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Projeto de automação de testes extremamente longo criado para validar corretamente o limite máximo de ca",
+  "description": "Validação do limite máximo do campo nome",
+  "status": "IN_PROGRESS"
+}
+
+### Criar projeto com nome de um caractere
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "A",
+  "description": "Validação do tamanho mínimo do nome",
+  "status": "IN_PROGRESS"
+}
+
+### Criar projeto com nome curto, caracteres especiais e descrição numérica
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "@",
+  "description": "123",
+  "status": "IN_PROGRESS"
+}
+
+### Criar projeto com descrição somente numérica
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Projeto numérico",
+  "description": "1234567890",
+  "status": "IN_PROGRESS"
+}
+
+### Criar projeto com status inválido
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Projeto inválido",
+  "description": "Teste de domínio do status",
+  "status": "BANANA"
+}
+
+### COBERTURA POSITIVA DO ENUM
+
+### Criar projeto com status válido
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Projeto de regressão",
+  "description": "Automação da suíte de regressão",
+  "status": "PLANNED"
+}
+
+### Criar projeto com status em minúsculas
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Projeto em minúsculas",
+  "description": "Validação de diferenciação entre maiúsculas e minúsculas",
+  "status": "active"
+}
+
+### Criar projeto com status nulo
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Projeto sem status",
+  "description": "Teste com valor nulo",
+  "status": null
+}
+
+### Criar projeto sem o campo status
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Projeto sem campo status",
+  "description": "Teste com propriedade ausente"
+}
+
+
+### Status PLANNED
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Projeto planejado",
+  "description": "Teste do status PLANNED",
+  "status": "PLANNED"
+}
+
+### Status IN_PROGRESS
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Projeto em andamento",
+  "description": "Teste do status IN_PROGRESS",
+  "status": "IN_PROGRESS"
+}
+
+### Status ACTIVE
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Projeto ativo",
+  "description": "Teste do status ACTIVE",
+  "status": "ACTIVE"
+}
+
+### Status COMPLETED
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Projeto concluído",
+  "description": "Teste do status COMPLETED",
+  "status": "COMPLETED"
+}
+
+### Status CANCELLED
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Projeto cancelado",
+  "description": "Teste do status CANCELLED",
+  "status": "CANCELLED"
+}
+
+
+### TESTAR ATUALIZAÇÃO VÁLIDA
+
+### Atualizar projeto existente
+PUT http://localhost:8080/api/projects/1
+Content-Type: application/json
+
+{
+  "name": "Playwright Automation Lab Atualizado",
+  "description": "Projeto atualizado com testes web e API",
+  "status": "COMPLETED"
+}
+
+### Consultar projeto atualizado
+GET http://localhost:8080/api/projects/1
+
+### Atualizar projeto inexistente
+PUT http://localhost:8080/api/projects/999
+Content-Type: application/json
+
+{
+  "name": "Projeto inexistente",
+  "description": "Tentativa de atualização",
+  "status": "ACTIVE"
+}
+
+### Atualizar projeto com ID zero
+PUT http://localhost:8080/api/projects/0
+Content-Type: application/json
+
+{
+  "name": "Projeto inválido",
+  "description": "ID inválido",
+  "status": "ACTIVE"
+}
+
+### Atualizar projeto com corpo inválido
+PUT http://localhost:8080/api/projects/1
+Content-Type: application/json
+
+{
+  "name": "",
+  "description": "",
+  "status": null
+}
+
+### Consultar projeto antes da exclusão
+GET http://localhost:8080/api/projects/4
+
+### Excluir projeto existente
+DELETE http://localhost:8080/api/projects/1
+
+### Consultar projeto depois da exclusão
+GET http://localhost:8080/api/projects/1
+
+### Listar projetos depois da exclusão
+GET http://localhost:8080/api/projects
+
+### Excluir projeto inexistente
+DELETE http://localhost:8080/api/projects/999
+
+### Excluir projeto com ID zero
+DELETE http://localhost:8080/api/projects/0
+
+### Excluir projeto com ID negativo
+DELETE http://localhost:8080/api/projects/-1
+
+### Excluir projeto com ID decimal
+DELETE http://localhost:8080/api/projects/1.5
+
+### Excluir projeto com ID textual
+DELETE http://localhost:8080/api/projects/uva
+
+### Excluir novamente o mesmo projeto
+DELETE http://localhost:8080/api/projects/2
+
+
+### Buscar projetos
+GET http://localhost:8080/api/projects
+
+
+### incluir um projeto
+POST http://localhost:8080/api/projects
+Content-Type: application/json
+
+{
+  "name": "Quality Hub API Java",
+  "description": "API para centralização de informações de qualidade",
+  "status": "IN_PROGRESS"
+}
+
+### listar projetos
+GET http://localhost:8080/api/projects
